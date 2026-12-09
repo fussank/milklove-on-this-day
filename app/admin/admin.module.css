@@ -1,0 +1,33 @@
+.loginShell,.shell{min-height:100vh;background:#faf8f3;color:#343630;font-family:Arial,"Microsoft YaHei",sans-serif;padding:40px 6% 70px}
+.loginShell{display:grid;place-items:center;padding:24px}
+.loginCard{width:min(440px,100%);background:#fff;border:1px solid #e9e5dc;border-radius:14px;padding:38px;display:flex;flex-direction:column;gap:18px;box-shadow:0 12px 35px #0000000a}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:#8c988b}
+.loginCard h1,.topbar h1{font-family:Georgia,serif;font-weight:400;font-size:32px}
+.muted{color:#89877e;font-size:13px;line-height:1.7}
+.loginCard label,.form label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#55564f}
+.loginCard input,.form input,.form select,.form textarea{width:100%;border:1px solid #e5e0d7;border-radius:7px;background:#fff;padding:12px;color:#343630;font:inherit;min-height:43px}
+.form textarea{resize:vertical}
+.loginCard button,.formActions button{border:0;border-radius:7px;background:#64866e;color:#fff;padding:13px 22px;cursor:pointer;font:inherit}
+.loginCard button:disabled,.formActions button:disabled{opacity:.55;cursor:wait}
+.loginCard a,.topActions a{font-size:13px;color:#64866e;text-decoration:none}
+.message{margin-top:14px;color:#64866e;font-size:13px;overflow-wrap:anywhere}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1100px;margin:0 auto 30px}
+.topActions,.rowActions{display:flex;align-items:center;gap:10px}
+.panel{max-width:1100px;margin:0 auto 24px;background:#fff;border:1px solid #e9e5dc;border-radius:12px;padding:28px}
+.panelHeading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.panelHeading h2{font-size:20px;font-weight:500}
+.form{display:flex;flex-direction:column;gap:17px}
+.twoCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form small{color:#999;font-size:11px}
+.formActions{display:flex;gap:10px;align-items:center}
+.secondary,.danger{border:1px solid #e5e0d7;border-radius:7px;background:#fff;color:#555;padding:10px 15px;cursor:pointer;font:inherit;font-size:12px}
+.danger{border-color:#efcccc;color:#b64b4b}
+.tableWrap{overflow-x:auto}
+.tableWrap table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.tableWrap th,.tableWrap td{padding:14px 12px;border-bottom:1px solid #eeeae2;white-space:nowrap}
+.tableWrap th{color:#999;font-weight:500}
+.published,.draft{padding:5px 9px;border-radius:20px;font-size:11px}
+.published{background:#eaf3eb;color:#53785b}
+.draft{background:#f5efe4;color:#a17d42}
+.footerNote{max-width:1100px;margin:0 auto;color:#aaa;font-size:11px;text-align:center}
+@media(max-width:650px){.shell{padding:24px 4% 50px}.topbar{align-items:flex-start;flex-direction:column}.panel{padding:20px 15px}.twoCols{grid-template-columns:1fr}.loginCard{padding:28px 22px}.rowActions{flex-direction:column;align-items:stretch}}

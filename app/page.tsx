@@ -1,8 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getSupabaseBrowserClient } from "../lib/supabase";
 import styles from "./page.module.css";
-import { events } from "../data/events";
+interface EventItem {
+  id: number;
+  date: string;
+  artist: string;
+  type: string;
+  title: { zh: string; en: string };
+  description: { zh: string; en: string };
+  image?: string | null;
+  location?: string | null;
+  source?: string | null;
+}
 
 const monthsEN = [
   "January",
@@ -24,6 +35,57 @@ const weekdaysZH = ["日", "一", "二", "三", "四", "五", "六"];
 
 export default function Home() {
   const today = new Date();
+
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [eventsLoading, setEventsLoading] = useState(true);
+  const [eventsError, setEventsError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadEvents() {
+      try {
+        const supabase = getSupabaseBrowserClient();
+        const { data, error } = await supabase
+          .from("events")
+          .select("id, date, artist, event_type, title, description, image, location, source")
+          .eq("status", "published")
+          .order("date", { ascending: false });
+
+        if (error) throw error;
+
+        if (active) {
+          setEvents(
+            (data ?? []).map((item) => ({
+              id: item.id,
+              date: item.date,
+              artist: item.artist,
+              type: item.event_type,
+              title: item.title as { zh: string; en: string },
+              description: item.description as { zh: string; en: string },
+              image: item.image,
+              location: item.location,
+              source: item.source,
+            }))
+          );
+          setEventsError("");
+        }
+      } catch (error) {
+        if (active) {
+          setEventsError(
+            error instanceof Error ? error.message : "Unable to load memories."
+          );
+        }
+      } finally {
+        if (active) setEventsLoading(false);
+      }
+    }
+
+    loadEvents();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const [date, setDate] = useState({
     month: today.getMonth() + 1,
@@ -298,7 +360,15 @@ export default function Home() {
           </div>
         </div>
 
-        {filteredEvents.length > 0 ? (
+        {eventsLoading ? (
+          <div className={styles.empty}>
+            <p>{isEnglish ? "Loading memories..." : "正在加载回忆..."}</p>
+          </div>
+        ) : eventsError ? (
+          <div className={styles.empty}>
+            <p>{isEnglish ? "Memories could not be loaded. Please try again later." : "暂时无法加载回忆，请稍后再试。"}</p>
+          </div>
+        ) : filteredEvents.length > 0 ? (
           <div className={styles.gallery}>
             {filteredEvents.map((event) => {
               const title = isEnglish

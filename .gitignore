@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local backup files
+/milklove-on-this-day-main/
+/milklove-on-this-day-main.zip

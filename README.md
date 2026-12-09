@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Supabase setup
+
+Create a local `.env.local` file (it is ignored by Git) with:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+```
+
+Set the same two environment variables in Netlify before deploying. Never put a Supabase `service_role` or `secret` key in frontend code or `NEXT_PUBLIC_` variables.
+
+The admin page is available at `/admin`. It only grants the management interface to the configured administrator user ID in `app/admin/page.tsx`.
