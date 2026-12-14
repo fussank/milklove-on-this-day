@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { getSupabaseBrowserClient } from "../../lib/supabase";
 import styles from "./admin.module.css";
+import ExcelImport from "./excel-import";
 
 const ADMIN_UID = "f1f1b6d0-868f-400c-9620-3dd13da2b266";
 
@@ -219,6 +220,8 @@ export default function AdminPage() {
         <div><p className={styles.eyebrow}>MILKLOVE · ON THIS DAY</p><h1>事件管理后台</h1></div>
         <div className={styles.topActions}><a href="/">查看网站 ↗</a><button type="button" className={styles.secondary} onClick={signOut}>退出登录</button></div>
       </header>
+
+      <ExcelImport onImported={loadEvents} />
 
       <section className={styles.panel}>
         <div className={styles.panelHeading}>
