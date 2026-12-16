@@ -5,13 +5,13 @@ import { getSupabaseBrowserClient } from "../../lib/supabase";
 import styles from "./admin.module.css";
 import ExcelImport from "./excel-import";
 
-const ADMIN_UID = "f1f1b6d0-868f-400c-9620-3dd13da2b266";
+const ADMIN_UID = "f1f6b1d0-868f-400c-9620-3dd13da2b266";
 
 type EventRow = {
   id: number;
-  date: string;
-  artist: string;
-  event_type: string;
+  date: string | null;
+  artist: string | null;
+  event_type: string | null;
   title: { zh: string; en: string };
   description: { zh: string; en: string };
   image: string | null;
@@ -114,9 +114,9 @@ export default function AdminPage() {
   function startEdit(item: EventRow) {
     setEditingId(item.id);
     setForm({
-      date: item.date,
-      artist: item.artist,
-      event_type: item.event_type,
+      date: item.date ?? "",
+      artist: item.artist ?? "MilkLove",
+      event_type: item.event_type ?? "",
       title_zh: item.title?.zh ?? "",
       title_en: item.title?.en ?? "",
       description_zh: item.description?.zh ?? "",
@@ -257,7 +257,7 @@ export default function AdminPage() {
               <thead><tr><th>日期</th><th>艺人</th><th>标题</th><th>状态</th><th>操作</th></tr></thead>
               <tbody>{events.map((item) => (
                 <tr key={item.id}>
-                  <td>{item.date}</td><td>{item.artist}</td><td>{item.title?.zh || item.title?.en}</td>
+                  <td>{item.date || "—"}</td><td>{item.artist || "—"}</td><td>{item.title?.zh || item.title?.en}</td>
                   <td><span className={item.status === "published" ? styles.published : styles.draft}>{item.status === "published" ? "已发布" : "草稿"}</span></td>
                   <td><div className={styles.rowActions}><button type="button" className={styles.secondary} onClick={() => startEdit(item)}>编辑</button><button type="button" className={styles.danger} onClick={() => deleteEvent(item.id)} disabled={busy}>删除</button></div></td>
                 </tr>

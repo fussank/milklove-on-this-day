@@ -48,3 +48,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 Set the same two environment variables in Netlify before deploying. Never put a Supabase `service_role` or `secret` key in frontend code or `NEXT_PUBLIC_` variables.
 
 The admin page is available at `/admin`. It only grants the management interface to the configured administrator user ID in `app/admin/page.tsx`.
+
+
+## Excel 批量导入
+
+后台 `/admin` 可直接上传原始 Excel 表格。字段映射和导入规则见 `EXCEL-IMPORT-GUIDE.md`。

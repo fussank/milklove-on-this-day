@@ -5,9 +5,9 @@ import { getSupabaseBrowserClient } from "../lib/supabase";
 import styles from "./page.module.css";
 interface EventItem {
   id: number;
-  date: string;
-  artist: string;
-  type: string;
+  date: string | null;
+  artist: string | null;
+  type: string | null;
   title: { zh: string; en: string };
   description: { zh: string; en: string };
   image?: string | null;
@@ -159,6 +159,7 @@ export default function Home() {
   // 筛选当天的事件
   const filteredEvents = events
     .filter((event) => {
+      if (!event.date) return false;
       const eventDate = new Date(`${event.date}T00:00:00`);
 
       return (
@@ -168,8 +169,8 @@ export default function Home() {
     })
     .sort((a, b) => {
       return (
-        new Date(b.date).getTime() -
-        new Date(a.date).getTime()
+        new Date(b.date ?? 0).getTime() -
+        new Date(a.date ?? 0).getTime()
       );
     });
 
@@ -408,17 +409,13 @@ export default function Home() {
                   </div>
 
                   <div className={styles.cardInfo}>
-                    <p className={styles.eventType}>
-                      {event.type}
-                    </p>
+                    {event.type && <p className={styles.eventType}>{event.type}</p>}
 
-                    <h3>{title}</h3>
+                    {(title || "").trim() && <h3>{title}</h3>}
 
                     {description && <p>{description}</p>}
 
-                    <p className={styles.location}>
-                      {event.date.slice(0, 4)}
-                    </p>
+                    {event.date && <p className={styles.location}>{event.date.slice(0, 4)}</p>}
 
                     {event.location && (
                       <p className={styles.location}>
