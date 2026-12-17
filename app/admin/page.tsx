@@ -5,7 +5,7 @@ import { getSupabaseBrowserClient } from "../../lib/supabase";
 import styles from "./admin.module.css";
 import ExcelImport from "./excel-import";
 
-const ADMIN_UID = "f1f6b1d0-868f-400c-9620-3dd13da2b266";
+const ADMIN_UID = "f1f1b6d0-868f-400c-9620-3dd13da2b266";
 
 type EventRow = {
   id: number;
@@ -96,12 +96,31 @@ export default function AdminPage() {
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true);
     setMessage("");
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setBusy(false);
-    if (error) setMessage(error.message);
-    else setPassword("");
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+      if (data.user?.id !== ADMIN_UID) {
+        setMessage("账号验证成功，但该账号没有后台管理员权限。请确认使用指定管理员账号。");
+        return;
+      }
+      setIsAdmin(true);
+      setPassword("");
+      try {
+        await loadEvents();
+      } catch (loadError) {
+        setMessage(loadError instanceof Error ? `登录成功，但读取记录失败：${loadError.message}` : "登录成功，但读取记录失败");
+      }
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "登录失败，请稍后重试。");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function signOut() {
@@ -206,7 +225,7 @@ export default function AdminPage() {
           <p className={styles.muted}>请使用管理员账号登录。</p>
           <label>邮箱<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
           <label>密码<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
-          <button disabled={busy}>{busy ? "登录中…" : "登录"}</button>
+          <button type="submit" disabled={busy}>{busy ? "登录中…" : "登录"}</button>
           {message && <p className={styles.message}>{message}</p>}
           <a href="/">返回网站首页</a>
         </form>
